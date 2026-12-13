@@ -47,5 +47,8 @@ A reader who has never seen the code can learn what every endpoint does, try it,
 - The description text is in English.
 - The OpenAPI version is 3.0.3.
 - The description lists only the business and validation errors of each endpoint: 400, 401, 404 for an item, 409. It does not list the general 500 or the 404 for unknown routes.
-- Packages: standard, maintained ones (for example `swagger-ui-express` and `yaml`). No extra layers.
+- Packages: `swagger-ui-express`, `yaml`, and `@types/swagger-ui-express` (dev). No extra layers.
+- The page and the raw file are served by one router file, `src/docs/docs.router.ts`.
+- The server reads `docs/openapi.yaml` once at start. A change to the file needs a restart.
+- `POST /auth/logout` also lists 400 for a body that is not valid JSON: the JSON parser rejects it before the endpoint runs.
 - `npm run format:check` passes on every file of the task.
