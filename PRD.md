@@ -10,6 +10,7 @@ A REST API where each user keeps a personal list of books, movies, series and ga
 - Media items (`/media`): list, create, read, update, delete.
 - List supports a `status` filter and pagination (`page`, `perPage`, max 100).
 - List supports sorting by rating (`sort=rating`, `order=desc|asc`, default `desc`). Items without a rating come last; ties are newest first. See `specs/sort-by-rating.md`.
+- List supports a `type` filter (`type=book|movie|series|game`), one type per request. It works together with `status`, sorting and pagination. See `specs/filter-by-type.md`.
 - Each item has a title (1-100 chars), a type (book, movie, series, game), a status (planned, in_progress, completed), and an optional rating.
 
 ## Business rules
@@ -21,8 +22,7 @@ A REST API where each user keeps a personal list of books, movies, series and ga
 
 ## Planned
 
-- API documentation.
-- Filter by type. Details are decided when the task starts.
+None.
 
 ## Open questions
 
@@ -47,8 +47,8 @@ Not answered yet. Do not change the current behavior without a decision.
 | Title is trimmed, 1-100 chars                                                 | `src/media/media.schema.ts:7`                                    |
 | New item status defaults to `planned`                                         | `src/media/media.schema.ts:14`                                   |
 | Update needs at least one field; unknown fields are rejected                  | `src/media/media.schema.ts:18-29`                                |
-| Page size 1-100, default 20; page starts at 1                                 | `src/media/media.schema.ts:34-35`                                |
-| Items are scoped by `userId`; list order is newest first unless `sort=rating` | `src/media/media.service.ts:49`, `src/media/media.service.ts:55` |
+| Page size 1-100, default 20; page starts at 1                                 | `src/media/media.schema.ts:35-36`                                |
+| Items are scoped by `userId`; list order is newest first unless `sort=rating` | `src/media/media.service.ts:51`, `src/media/media.service.ts:57` |
 | Session lives 7 days                                                          | `src/auth/auth.service.ts:9`                                     |
 | Duplicate email gives 409                                                     | `src/auth/auth.service.ts:50`                                    |
 | Password is at least 8 characters; email is lowercased                        | `src/auth/auth.schema.ts:3-8`                                    |

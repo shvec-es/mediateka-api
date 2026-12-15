@@ -120,7 +120,8 @@ paths:
         Returns only the items of the current user. Newest first by default.
         With `sort=rating`, items are ordered by rating in the `order`
         direction; items without a rating come last in both directions, and
-        items with the same rating are newest first. The list is filtered
+        items with the same rating are newest first. The `status` and `type`
+        filters work together: an item must match both. The list is filtered
         first, then sorted, then split into pages.
       security:
         - cookieAuth: []
@@ -130,6 +131,13 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: type
+          in: query
+          description: >-
+            Return only items of this type. One type per request. Spaces at the
+            start and end are ignored; the value is case-sensitive.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: sort
           in: query
           description: Sort by this field. Leave it out for newest first.
