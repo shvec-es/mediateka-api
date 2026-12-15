@@ -116,7 +116,12 @@ paths:
     get:
       tags: [Media]
       summary: List your media items
-      description: Newest first. Returns only the items of the current user.
+      description: >-
+        Returns only the items of the current user. Newest first by default.
+        With `sort=rating`, items are ordered by rating in the `order`
+        direction; items without a rating come last in both directions, and
+        items with the same rating are newest first. The list is filtered
+        first, then sorted, then split into pages.
       security:
         - cookieAuth: []
       parameters:
@@ -125,6 +130,21 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: Sort by this field. Leave it out for newest first.
+          schema:
+            type: string
+            enum: [rating]
+        - name: order
+          in: query
+          description: >-
+            Sort direction: `desc` is highest rating first, `asc` is lowest
+            rating first. With `sort=rating` and no `order`, the direction is
+            `desc`. Needs `sort`; without it the request returns 400.
+          schema:
+            type: string
+            enum: [asc, desc]
         - name: page
           in: query
           description: Page number, starting at 1.
